@@ -1,3 +1,4 @@
+import { useT } from '../i18n.jsx';
 import { Icon } from './Icons.jsx';
 import PhoneMockup from './PhoneMockup.jsx';
 import StoreButtons from './StoreButtons.jsx';
@@ -10,36 +11,38 @@ const benefits = [
 ];
 
 export default function Hero() {
+  const t = useT();
   return (
     <>
       <section className="hero" id="top">
+        <div className="hero-photo" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
+            <span className="badge"><i /> {t('Disponible en Estados Unidos')}</span>
             <h1>
-              Muévete con Ride.
-              <span>Viajes y delivery en una sola app.</span>
+              {t('Muévete con Ride.')}
+              <span>{t('Viajes y delivery en una sola app.')}</span>
             </h1>
             <p className="lead">
-              Pide tu viaje o tu pedido en minutos desde el celular. Conductores verificados, precio claro y
-              seguimiento en tiempo real.
+              {t('Pide tu viaje o tu pedido en minutos desde el celular. Conductores verificados, precio claro y seguimiento en tiempo real.')}
             </p>
 
             <div className="quick">
               <div className="quick-fields">
                 <label className="field">
                   <span className="field-dot field-dot--from" />
-                  <input type="text" placeholder="Punto de recojo" aria-label="Punto de recojo" />
+                  <input type="text" placeholder={t('Punto de recojo')} aria-label={t('Punto de recojo')} />
                 </label>
                 <label className="field">
                   <span className="field-dot field-dot--to" />
-                  <input type="text" placeholder="¿A dónde vas?" aria-label="Destino" />
+                  <input type="text" placeholder={t('¿A dónde vas?')} aria-label={t('¿A dónde vas?')} />
                 </label>
               </div>
               <a className="btn btn--dark quick-btn" href="#descargar">
-                Ver precios
+                {t('Ver precios')}
               </a>
             </div>
-            <p className="hint">Descarga la app para pedir tu viaje y ver el precio exacto.</p>
+            <p className="hint">{t('Descarga la app para pedir tu viaje y ver el precio exacto.')}</p>
 
             <StoreButtons />
           </div>
@@ -58,8 +61,8 @@ export default function Hero() {
               <span className="benefit-ico">
                 <Icon name={icon} size={24} />
               </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <h3>{t(title)}</h3>
+              <p>{t(text)}</p>
             </div>
           ))}
         </div>

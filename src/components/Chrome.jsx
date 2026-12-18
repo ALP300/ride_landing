@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useScrolled } from '../hooks.js';
+import { useLang } from '../i18n.jsx';
 
 export function Logo({ light }) {
   return (
@@ -22,6 +23,7 @@ const links = [
 ];
 
 export function Nav() {
+  const { lang, setLang, t } = useLang();
   const scrolled = useScrolled(8);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -47,17 +49,21 @@ export function Nav() {
         <nav className={`nav-links ${open ? 'nav-links--open' : ''}`}>
           {links.map(([href, label]) => (
             <a key={href} href={href} className={active === href ? 'is-active' : ''} onClick={() => setOpen(false)}>
-              {label}
+              {t(label)}
             </a>
           ))}
           <a className="btn btn--sm nav-cta-mobile" href="#descargar" onClick={() => setOpen(false)}>
-            Descargar app
+            {t('Descargar app')}
           </a>
         </nav>
+        <button className="lang" onClick={() => setLang(lang === 'en' ? 'es' : 'en')} aria-label="Language">
+          <span className={lang === 'en' ? 'on' : ''}>EN</span>
+          <span className={lang === 'es' ? 'on' : ''}>ES</span>
+        </button>
         <a className="btn btn--sm nav-cta" href="#descargar">
-          Descargar app
+          {t('Descargar app')}
         </a>
-        <button className="burger" aria-label="Menú" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button className="burger" aria-label={t('Menú')} aria-expanded={open} onClick={() => setOpen(!open)}>
           <span />
           <span />
         </button>

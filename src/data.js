@@ -9,7 +9,7 @@ export const services = [
     title: 'Ride Economy',
     text: 'El viaje de todos los días: cómodo, directo y al mejor precio para moverte por la ciudad.',
     points: ['Ideal para ir al trabajo o la universidad', 'Hasta 4 pasajeros', 'Precio claro antes de pedir'],
-    img: '/img/car_economy_clean.jpg',
+    img: '/img/photos/car-economy.jpg',
     chips: ['Mejor precio', 'Directo'],
   },
   {
@@ -18,7 +18,7 @@ export const services = [
     title: 'Ride Comfort',
     text: 'Autos más amplios y nuevos, para cuando quieres llegar con más espacio y tranquilidad.',
     points: ['Vehículos más espaciosos', 'Conductores muy bien calificados', 'Perfecto para ocasiones especiales'],
-    img: '/img/car_comfort.jpg',
+    img: '/img/photos/car-comfort.jpg',
     chips: ['Más espacio', 'Mejor calificados'],
   },
   {
@@ -27,7 +27,7 @@ export const services = [
     title: 'Ride XL',
     text: 'Más asientos y más maletera para viajar en grupo, con familia o con equipaje.',
     points: ['Espacio para más pasajeros', 'Maletera grande', 'Ideal para aeropuerto y paseos'],
-    img: '/img/car_xl.jpg',
+    img: '/img/photos/car-xl.jpg',
     chips: ['Más asientos', 'Maletera grande'],
   },
 ];

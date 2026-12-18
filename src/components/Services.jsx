@@ -1,4 +1,5 @@
 import { services } from '../data.js';
+import { useT } from '../i18n.jsx';
 import { Icon } from './Icons.jsx';
 import { Reveal, SectionHead } from './ui.jsx';
 
@@ -9,6 +10,7 @@ const meta = {
 };
 
 export default function Services() {
+  const t = useT();
   return (
     <section className="section section--gray" id="servicios">
       <div className="container">
@@ -26,25 +28,25 @@ export default function Services() {
               </div>
               <div className="vcard-body">
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <p>{t(s.text)}</p>
                 <div className="specs">
                   <span>
-                    <Icon name="user" size={16} /> {meta[s.id]?.seats}
+                    <Icon name="user" size={16} /> {t(meta[s.id]?.seats)}
                   </span>
                   <span>
-                    <Icon name="bag" size={16} /> {meta[s.id]?.bags}
+                    <Icon name="bag" size={16} /> {t(meta[s.id]?.bags)}
                   </span>
                 </div>
                 <ul>
                   {s.points.map((p) => (
                     <li key={p}>
                       <Icon name="check" size={18} strokeWidth={2.5} />
-                      {p}
+                      {t(p)}
                     </li>
                   ))}
                 </ul>
                 <a className="link" href="#descargar">
-                  Pedir en la app <Icon name="arrow" size={16} />
+                  {t('Pedir en la app')} <Icon name="arrow" size={16} />
                 </a>
               </div>
             </Reveal>

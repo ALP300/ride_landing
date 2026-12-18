@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { useT } from '../i18n.jsx';
 import { Icon } from './Icons.jsx';
 
 export const SCREEN_LABELS = ['Pide', 'Elige', 'Sigue', 'Califica'];
@@ -60,6 +61,7 @@ const options = [
 ];
 
 export default function PhoneMockup({ screen, auto = true, interval = 4200, onChange }) {
+  const t = useT();
   const [i, setI] = useState(0);
   const controlled = screen !== undefined;
   const cur = controlled ? screen : i;
@@ -104,25 +106,25 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
           </div>
           <div className="sheet">
             <div className="sheet-handle" />
-            <p className="sheet-title">¿A dónde vamos?</p>
+            <p className="sheet-title">{t('¿A dónde vamos?')}</p>
             <div className="fld">
               <span className="fld-dot fld-dot--from" />
-              <span>Mi ubicación actual</span>
+              <span>{t('Mi ubicación actual')}</span>
             </div>
             <div className="fld fld--active">
               <span className="fld-dot fld-dot--to" />
-              <span className="typing">Aeropuerto Jorge Chávez</span>
+              <span className="typing">{t('Aeropuerto')}</span>
               <i className="caret" />
             </div>
             <div className="recent">
               <span>
-                <Icon name="home" size={15} /> Casa
+                <Icon name="home" size={15} /> {t('Casa')}
               </span>
               <span>
-                <Icon name="briefcase" size={15} /> Trabajo
+                <Icon name="briefcase" size={15} /> {t('Trabajo')}
               </span>
               <span>
-                <Icon name="star" size={15} /> Favoritos
+                <Icon name="star" size={15} /> {t('Favoritos')}
               </span>
             </div>
           </div>
@@ -132,12 +134,12 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
         <div className={on(1)}>
           <div className="phone-top">
             <div className="chip">
-              <Icon name="pin" size={14} /> Aeropuerto Jorge Chávez
+              <Icon name="pin" size={14} /> {t('Aeropuerto')}
             </div>
           </div>
           <div className="sheet">
             <div className="sheet-handle" />
-            <p className="sheet-title">Elige tu viaje</p>
+            <p className="sheet-title">{t('Elige tu viaje')}</p>
             {options.map((o, k) => (
               <div key={o.name} className={`opt ${o.active ? 'opt--active' : ''}`} style={{ '--k': k }}>
                 <span className="opt-icon">
@@ -146,16 +148,16 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
                 <span className="opt-name">
                   {o.name}
                   <small>
-                    <Icon name="clock" size={11} /> {o.time} · {o.note}
+                    <Icon name="clock" size={11} /> {o.time} · {t(o.note)}
                   </small>
                 </span>
                 {o.active && <Icon name="check" size={18} className="opt-check" />}
               </div>
             ))}
             <div className="pay">
-              <Icon name="wallet" size={16} /> Método de pago <b>Efectivo</b>
+              <Icon name="wallet" size={16} /> {t('Método de pago')} <b>{t('Efectivo')}</b>
             </div>
-            <div className="sheet-btn">Pedir Ride</div>
+            <div className="sheet-btn">{t('Pedir Ride')}</div>
           </div>
         </div>
 
@@ -173,9 +175,9 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
                 <Icon name="user" size={26} />
               </span>
               <span className="drv-info">
-                <b>Tu conductor</b>
+                <b>{t('Tu conductor')}</b>
                 <small>
-                  <Icon name="star" size={11} /> 4.9 · Placa ABC-123
+                  <Icon name="star" size={11} /> 4.9 · {t('Placa ABC-123')}
                 </small>
               </span>
               <span className="drv-car">
@@ -187,7 +189,7 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
                 <Icon name="chat" size={18} /> Chat
               </span>
               <span>
-                <Icon name="phone" size={18} /> Llamar
+                <Icon name="phone" size={18} /> {t('Llamar')}
               </span>
               <span className="sos">
                 <Icon name="sos" size={18} /> SOS
@@ -205,8 +207,8 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
             <span className="done-check">
               <Icon name="check" size={34} strokeWidth={3} />
             </span>
-            <p className="done-title">¡Llegaste!</p>
-            <p className="done-sub">¿Cómo estuvo tu viaje?</p>
+            <p className="done-title">{t('¡Llegaste!')}</p>
+            <p className="done-sub">{t('¿Cómo estuvo tu viaje?')}</p>
             <div className="stars">
               {[0, 1, 2, 3, 4].map((s) => (
                 <span key={s} style={{ '--s': s }}>
@@ -214,7 +216,7 @@ export default function PhoneMockup({ screen, auto = true, interval = 4200, onCh
                 </span>
               ))}
             </div>
-            <div className="sheet-btn done-btn">Enviar calificación</div>
+            <div className="sheet-btn done-btn">{t('Enviar calificación')}</div>
           </div>
         </div>
       </div>
